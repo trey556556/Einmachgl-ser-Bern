@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Einmachgläser Bern</title>
+
+<style>
+:root{
+--primary:hwb(110 5% 38%);
+--secondary:#556b2f;
+--bg:#f4f4f4;
+--card:#ffffff;
+--text:#333;
+}
+
+body.dark{
+--bg:#1e1e1e;
+--card:#2c2c2c;
+--text:#f4f4f4;
+}
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:var(--bg);
+color:var(--text);
+transition:0.3s;
+}
+
+header{
+background:var(--primary);
+color:white;
+padding:40px;
+text-align:center;
+}
+
+nav{
+background:var(--secondary);
+padding:10px;
+text-align:center;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+font-size:16px;
+margin:0 10px;
+cursor:pointer;
+}
+
+section{
+max-width:1200px;
+margin:auto;
+padding:40px 20px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:var(--card);
+padding:15px;
+border-radius:12px;
+box-shadow:0 5px 12px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+.card img{
+width:100%;
+aspect-ratio:4/3;
+object-fit:cover;
+border-radius:8px;
+}
+
+input[type="number"]{
+width:60px;
+padding:5px;
+}
+
+button.action{
+background:var(--primary);
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:5px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button.action:hover{
+background:#90ee90;
+}
+
+.cart, .checkout-box{
+background:var(--card);
+padding:20px;
+border-radius:12px;
+margin-top:20px;
+}
+
+.cart ul, .checkout-box ul{
+list-style:none;
+padding:0;
+}
+
+.remove{
+background:red;
+color:white;
+border:none;
+padding:4px 8px;
+border-radius:4px;
+cursor:pointer;
+}
+
+form input{
+width:100%;
+padding:10px;
+margin-bottom:10px;
+}
+
+footer{
+background:var(--primary);
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Einmachgläser Bern Shop</h1>
+<p>Premium Qualität für Küche & Vorrat</p>
+<p>Made by Jason R9a</p>
+</header>
+
+<nav>
+<button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+<button onclick="showShop()">Shop</button>
+<button onclick="showCheckout()">Checkout</button>
+</nav>
+
+<!-- SHOP SECTION -->
+<section id="shopSection">
+
+<h2>Produkte</h2>
+
+<div class="products">
+
+<!-- Alle 13 Produkte mit Originalbildern -->
+<div class="card">
+<img src="hollunder marmelade.jpg" alt="Hollunder Marmelade 500ml">
+<h3>Hollunder Marmelade 500ml</h3>
+<p>CHF 3.99</p>
+<input type="number" min="1" value="1" id="q1">
+<button class="action" onclick="addToCart('Hollunder Marmelade 500ml',3.99,'q1')">In Warenkorb</button>
+</div>
+
+<div class="card">
+<img src="cassis Marmelade.jpg" alt="Cassis Marmelade 350g">
+<h3>Cassis Marmelade 350g</h3>
+<p>CHF 3.65</p>
+<input type="number" min="1" value="1" id="q2">
+<button class="action" onclick="addToCart('Cassis Marmelade 350g',3.65,'q2')">In Warenkorb</button>
+</div>
+
+<div class="card">
+<img src="Image (5).jpg" alt="Österreichischer Blütenhonig 400g">
+<h3>Österreichischer Blütenhonig 400g</h3>
+<p>CHF 3.50</p>
+<input type="number" min="1" value="1" id="q3">
+<button class="action" onclick="addToCart('Österreichischer Blütenhonig 400g',3.50,'q3')">In Warenkorb</button>
+</div>
+
+<div class="card">
+<img src="Honig Österreich.jpg" alt="Walhonig aus Österreich 300g">
+<h3>Walhonig aus Österreich 300g</h3>
+<p>CHF 2.35</p>
+<input type="number" min="1" value="1" id="q4">
+<button class="action" onclick="addToCart('Walhonig aus Österreich 300g',2.35,'q4')">In Warenkorb</button>
+</div>
+
+<div class="card">
+<img src="Sandwitch Gurke.jpg" alt="s">
+<h3>Sandwich-Gurken 2025</h3>
+<p>CHF 3.20</p>
+<input type="number" min="1" value="1" id="q5">
+<button class="action" onclick="addToCart('Sandwich-Gurken 750ml',3.20,'q5')">In Warenkorb</button>
+</div>
+
+<div class="card">
+<img src="Zwetschgenröster 2025.jpg" alt="Zwetschgenröster 2025">
+<h3>Zwetschgenröster 2025</h3>
+<p>CHF 3.80</p>
+<input type="number" min="1" value="1" id="q6">
+<button class="action" onclick="addToCart('Zwetschgenröster 350g',3.80,'q6')">In Warenkorb</button>
+</div>
+
+<div class="card">
+<img src="Salsa matcha.jpg" alt="Salsa matcha 200g">
+<h3>Salsa matcha 200g</h3>
+<p>CHF 3.10</p>
+<input type="number" min="1" value="1" id="q7">
+<button class="action" onclick="addToCart('Salsa matcha 200g',3.10,'q7')">In Warenkorb</button>
+</div>
+
+<div class="card">
+<img src="zucchini-ketchup.jpg" alt="Zucchini-Ketchup 2025">
+<h3>Zucchini-Ketchup 2025 </h3>
+<p>CHF 3.40</p>
+<input type="number" min="1" value="1" id="q8">
+<button class="action" onclick="addToCart('Zucchini-Ketchup 2025 ',3.40,'q8')">In Warenkorb</button>
+</div>
+
+<div class="card">
+<img src="Kürbis-Orange Marmelade.jpg" alt="Kürbis-Orange Marmelade 400g">
+<h3>Kürbis-Orange Marmelade 400g</h3>
+<p>CHF 3.60</p>
+<input type="number" min="1" value="1" id="q9">
+<button class="action" onclick="addToCart('Kürbis-Orange Marmelade 400g',3.60,'q9')">In Warenkorb</button>
+</div>
+
+<div class="card">
+<img src="Brombeer-Holunder-Saft.jpg" alt="Brombeer-Holunder-Saft 300g">
+<h3>Brombeer-Holunder-Saft 300g</h3>
+<p>CHF 4.50</p>
+<input type="number" min="1" value="1" id="q10">
+<button class="action" onclick="addToCart('Lavendel Honig 300g',4.50,'q10')">In Warenkorb</button>
+</div>
+
+<div class="card">
+<img src="Aronia-Birnensaft 2025.jpg" alt="Aronia-Birnensaft 2025">
+<h3>Aronia-Birnensaft 2025</h3>
+<p>CHF 4.25</p>
+<input type="number" min="1" value="1" id="q11">
+<button class="action" onclick="addToCart('Aronia-Birnensaft 2025',3.25,'q11')">In Warenkorb</button>
+</div>
+
+<div class="card">
+<img src="Blütenhonig aus eigener Imkerei 2024.jpg" alt="Blütenhonig aus eigener Imkerei 2024">
+<h3>Blütenhonig aus eigener Imkerei 2024</h3>
+<p>CHF 3.95</p>
+<input type="number" min="1" value="1" id="q12">
+<button class="action" onclick="addToCart('Blütenhonig aus eigener Imkerei 2024',3.95,'q12')">In Warenkorb</button>
+</div>
+
+
+
+</div>
+
+<div class="cart">
+<h3>Warenkorb</h3>
+<ul id="cartItems"></ul>
+<h3 id="total">Gesamt: 0.00 CHF</h3>
+</div>
+
+</section>
+
+<!-- CHECKOUT SECTION -->
+<section id="checkoutSection" style="display:none;">
+  <h2>Checkout</h2>
+
+  <div class="checkout-box">
+    <h3>Bestellübersicht</h3>
+    <ul id="checkoutItems"></ul>
+    <h3 id="checkoutTotal">Gesamt inkl. Versand: 0.00 CHF</h3>
+  </div>
+
+  <div class="checkout-box">
+    <h3>Lieferinformationen</h3>
+    <form id="checkoutForm">
+      <input type="text" id="name" placeholder="Name" required>
+      <input type="text" id="address" placeholder="Adresse" required>
+      <input type="text" id="city" placeholder="Ort" required>
+      <input type="email" id="email" placeholder="E-Mail" required>
+      <input type="tel" id="phone" placeholder="Telefon" required>
+
+      <!-- Demo-Kreditkarte -->
+      <input type="text" id="ccNumber" placeholder="Kreditkartennummer (Demo)" required>
+      <input type="text" id="ccExpiry" placeholder="Gültig bis MM/YY" required>
+      <input type="text" id="ccCVC" placeholder="CVC (Demo)" required>
+
+      <button type="submit" class="action">Bestellung abschicken</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+<p>© 2026 Einmachgläser Bern</p>
+<p><strong>Kontakt:</strong></p>
+<p>📧 <a href="mailto:info@einmachglaeser-bern.ch" style="color:white;">info@einmachglaeser-bern.ch</a></p>
+<p>📞 <a href="tel:+41774760758" style="color:white;">+41 77 476 07 58</a></p>
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+function saveCart(){ localStorage.setItem("cart", JSON.stringify(cart)); }
+function addToCart(name, price, qid){
+  let qty=parseInt(document.getElementById(qid).value);
+  let existing = cart.find(item => item.name === name);
+  if(existing){ existing.qty += qty; } else { cart.push({name, price, qty}); }
+  saveCart(); renderCart();
+}
+function renderCart(){
+  let list=document.getElementById("cartItems"); let total=0; list.innerHTML="";
+  cart.forEach((item,index)=>{
+    let subtotal=item.price*item.qty; total+=subtotal;
+    let li=document.createElement("li");
+    li.innerHTML=`${item.name} (${item.qty}) - ${subtotal.toFixed(2)} CHF <button class="remove" onclick="removeItem(${index})">X</button>`;
+    list.appendChild(li);
+  });
+  let shipping = total >=50?0:2.99;
+  document.getElementById("total").textContent="Gesamt inkl. Versand: "+(total+shipping).toFixed(2)+" CHF";
+}
+function removeItem(index){ cart.splice(index,1); saveCart(); renderCart(); }
+
+function toggleDarkMode(){ document.body.classList.toggle("dark"); localStorage.setItem("darkMode", document.body.classList.contains("dark")); }
+if(localStorage.getItem("darkMode")==="true"){ document.body.classList.add("dark"); }
+
+function showShop(){ document.getElementById("shopSection").style.display="block"; document.getElementById("checkoutSection").style.display="none"; }
+function showCheckout(){ document.getElementById("shopSection").style.display="none"; document.getElementById("checkoutSection").style.display="block"; renderCheckout(); }
+
+function renderCheckout(){
+  let list=document.getElementById("checkoutItems"); let total=0; list.innerHTML="";
+  cart.forEach(item=>{
+    let subtotal=item.price*item.qty; total+=subtotal;
+    let li=document.createElement("li");
+    li.textContent=`${item.name} (${item.qty}) - ${subtotal.toFixed(2)} CHF`;
+    list.appendChild(li);
+  });
+  let shipping=total>=50?0:2.99;
+  document.getElementById("checkoutTotal").textContent="Gesamt inkl. Versand: "+(total+shipping).toFixed(2)+" CHF";
+}
+
+// Checkout Formular absenden mit Demo-Kreditkarte
+document.getElementById("checkoutForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  let ccNumber=document.getElementById("ccNumber").value.trim();
+  let ccExpiry=document.getElementById("ccExpiry").value.trim();
+  let ccCVC=document.getElementById("ccCVC").value.trim();
+
+  const demoCardNumber="4242424242424242";
+  const demoCVC="123";
+  const demoExpiry="12/34";
+
+  if(ccNumber!==demoCardNumber || ccCVC!==demoCVC || ccExpiry!==demoExpiry){
+    alert("Danke für Ihre Testbestellung! Keine Zahlung wurde verarbeitet.!");
+    return;
+  }
+
+  alert("Danke für Ihre Testbestellung! Keine Zahlung wurde verarbeitet.");
+  cart=[];
+  saveCart();
+  renderCart();
+  showShop();
+});
+
+renderCart();
+</script>
+
+</body>
+</html>
